@@ -508,7 +508,7 @@ selectselect.setting-inp-sel{background:var(--bg2);border:1px solid var(--border
 
 </div><!-- /app -->
 
-<button class="fab" id="fab" style="display:none" onclick="openVoice()">🎙️</button>
+<button class="fab" id="fab" onclick="openVoice()">🎙️</button>
 <div class="overlay" id="overlay" onclick="closeVoice()"></div>
 <div class="voice-panel" id="voicePanel">
   <div class="voice-handle"></div>
@@ -519,7 +519,7 @@ selectselect.setting-inp-sel{background:var(--bg2);border:1px solid var(--border
     <button class="voice-send" id="voiceSend" disabled onclick="processVoice()">Procesar →</button>
   </div>
 </div>
-<nav class="nav" id="nav" style="display:none">
+<nav class="nav" id="nav">
   <button class="nav-btn on" data-s="home" onclick="nav('home')"><div class="nav-btn-ico">⌂</div><div class="nav-btn-lbl">Inicio</div></button>
   <button class="nav-btn" data-s="gym" onclick="nav('gym')"><div class="nav-btn-ico">🏋️</div><div class="nav-btn-lbl">Gym</div></button>
   <button class="nav-btn" data-s="body" onclick="nav('body')"><div class="nav-btn-ico">⚖️</div><div class="nav-btn-lbl">Cuerpo</div></button>
@@ -1326,7 +1326,11 @@ function startApp(){
 
 // INIT
 applyTheme(sg('theme')||'auto');
-startApp();
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',startApp);
+}else{
+  startApp();
+}
 if(typeof navigator!=='undefined'&&navigator.serviceWorker){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
 
 </script>
